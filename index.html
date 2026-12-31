@@ -3,52 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080D18">
-<title>A New Year gift for you | 2027</title>
-<link rel="icon" href="assets/images/favicon.svg">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<title>A little something for you, 2027</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Mulish:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
-<button id="music" type="button" aria-pressed="false" aria-label="Play music"><i></i><i></i><i></i></button>
-<audio id="audio" src="assets/music/celebration.mp3" loop preload="metadata"></audio>
+<button id="music" aria-pressed="false" hidden>Music off</button>
 <main>
-  <section id="welcome">
-    <p class="kicker">A NEW CHAPTER BEGINS</p>
-    <h1 tabindex="-1">A little something, just for you.</h1>
-    <p class="year" aria-label="2027">2027</p>
-    <p>A moment to pause, make a wish, and welcome all that is yet to come.</p>
-    <button type="button" class="gold" data-go="countdown">Step into the New Year</button>
-  </section>
-  <section id="countdown" hidden><p id="count" aria-live="assertive" tabindex="-1"></p></section>
-  <section id="celebrate" hidden>
-    <h2 class="huge" tabindex="-1">HAPPY NEW YEAR <span>2027</span></h2>
-    <p class="greet">Happy New Year, <span class="name"></span>!</p>
-    <button type="button" class="gold" data-go="letter">See what’s waiting for you</button>
-  </section>
-  <section id="letter" hidden>
-    <h2 tabindex="-1">For <span class="name"></span></h2>
-    <div id="envelope" aria-hidden="true">
-      <div class="paper">2027</div><div class="front"></div><div class="flap"></div><div class="seal">27</div>
-    </div>
-    <button type="button" class="gold" id="open">Open Your Letter</button>
-    <article id="note" hidden tabindex="-1"></article>
-    <button type="button" class="gold" data-go="final" id="next" hidden>One last wish</button>
-  </section>
-  <section id="final" hidden>
-    <h2 class="huge" tabindex="-1">May your 2027 be extraordinary.</h2>
-    <label for="friend">Who is this wish for?</label>
-    <input id="friend" type="text" maxlength="40" placeholder="Their name" autocomplete="off">
-    <div class="row">
-      <button type="button" class="gold" id="share">Share Your Wishes</button>
-      <a class="ghost" id="wa" target="_blank" rel="noopener">Send on WhatsApp</a>
-      <button type="button" class="ghost" data-go="welcome">Replay Experience</button>
-    </div>
-    <p id="status" role="status"></p>
-  </section>
+<section class="scene on" id="s1">
+  <div class="flower hero"></div>
+  <h1><span>Before the year begins,</span><span>there’s something I’d like you to know…</span></h1>
+  <button class="btn late" data-go="s2">Begin</button>
+</section>
+<section class="scene" id="s2">
+  <p class="lead">This little corner of the internet<br>was made especially for you.</p>
+  <h2 class="name"></h2>
+  <button class="btn late" data-go="s3">Continue</button>
+</section>
+<section class="scene" id="s3">
+  <div class="stage">
+    <div class="flower side a"></div><div class="flower side b"></div>
+    <button id="env" aria-label="Open the envelope">
+      <span class="back"></span><span class="sheet"></span><span class="front"></span><span class="flap"></span><span class="seal">27</span>
+    </button>
+  </div>
+  <p class="hint">Tap the seal to open</p>
+</section>
+<section class="scene" id="s4">
+  <article class="letter">
+    <div class="flower corner"></div>
+    <p class="dear">Dear <span class="who"></span>,</p>
+    <p>As another year unfolds, I hope life gives you countless reasons to smile.</p>
+    <p>I hope you find courage on difficult days, happiness in unexpected places, and beautiful moments in the simplest things.</p>
+    <p>May you never forget how much your presence matters and how many wonderful things are still waiting for you.</p>
+    <p>Here’s to another year of becoming, discovering, and experiencing life.</p>
+    <p>You deserve a beautiful year ahead.</p>
+    <p class="sign">Happy New Year 2027.</p>
+    <button class="btn dark" data-go="s5">One more thing</button>
+  </article>
+</section>
+<section class="scene" id="s5">
+  <div class="flower hero"></div>
+  <p class="lead">May this year be as wonderful<br>as the happiness you bring into the lives around you.</p>
+  <h2 class="wish">Happy New Year 2027 ✨</h2>
+  <button class="btn late" data-go="sv">A little surprise</button>
+</section>
+<section class="scene" id="sv">
+  <video id="clip" src="assets/surprise.mp4" poster="assets/surprise.jpg" controls playsinline preload="auto"></video>
+  <button class="btn" data-go="s6">Finish</button>
+</section>
+<section class="scene" id="s6">
+  <div class="flower small"></div>
+  <h2>Made for <span class="who"></span></h2>
+  <p>Carry a little of this warmth into the year.</p>
+  <div class="row"><button class="btn" id="replay">Replay</button><button class="btn" id="share">Copy link</button></div>
+  <p id="status" role="status"></p>
+</section>
 </main>
-<noscript><p style="text-align:center">Please turn on JavaScript to open your New Year gift.</p></noscript>
+<noscript>Please turn on JavaScript to open this greeting.</noscript>
 <script src="script.js"></script>
 </body>
 </html>
